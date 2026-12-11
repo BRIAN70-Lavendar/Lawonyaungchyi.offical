@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamber - Official Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="../images/photo_2026-04-14_21-10-44.jpg" alt="လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့" class="logo-img">
+<span class="logo-text">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</span>
+</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html" class="active">Mamber</a></li>
+                    <li><a href="project.html">Activities</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="donate.html" class="btn-donate">Donate Payment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="highlights">
+        <div class="container">
+            <div class="section-title">
+                <h2>အဖွဲ့ဝင်များ</h2>
+                <p>အဖွဲ့၏ လုပ်ငန်းစဉ်များကို ဝိုင်းဝန်းဆောင်ရွက်နေသော အဖွဲ့ဝင်များ</p>
+            </div>
+            <!-- data.js ထဲက အချက်အလက်များ ဒီနေရာမှာ အလိုအလျောက် ပေါ်လာပါမယ် -->
+            <div id="team-container" class="card-grid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 [အဖွဲ့အမည် ထည့်ရန်] - တရားဝင် မှတ်တမ်း Website ဖြစ်ပါသည်။</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script>
+        const teamContainer = document.getElementById("team-container");
+        teamContainer.innerHTML = teamMembers.map(member => `
+            <div class="card">
+                ${member.photo ? `<img src="${member.photo}" alt="${member.name}" style="width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:14px;">` : `<div class="card-icon">👤</div>`}
+                <h3>${member.name}</h3>
+                <p style="color:#0284C7; font-weight:600; margin-bottom:8px;">${member.role}</p>
+                <p>${member.bio}</p>
+            </div>
+        `).join("");
+    </script>
+
+</body>
+</html>

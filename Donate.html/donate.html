@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>လှူဒါန်းရန် - Official Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-dot"></span> [အဖွဲ့အမည် ထည့်ရန်]
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">မိတ်ဆက်</a></li>
+                    <li><a href="about.html">အဖွဲ့အကြောင်း</a></li>
+                    <li><a href="team.html">အဖွဲ့ဝင်များ</a></li>
+                    <li><a href="projects.html">လှုပ်ရှားမှုများ</a></li>
+                    <li><a href="contact.html">ဆက်သွယ်ရန်</a></li>
+                    <li><a href="donate.html" class="btn-donate active">လှူဒါန်းရန်</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="highlights">
+        <div class="container">
+            <div class="section-title">
+                <h2>လှူဒါန်းမှု အစီအစဉ် (Payment Methods)</h2>
+                <p>စေတနာရှင်များအနေဖြင့် အောက်ပါ နည်းလမ်းများဖြင့် ဆက်သွယ်လှူဒါန်းနိုင်ပါသည်</p>
+            </div>
+
+            <div class="card-grid">
+                <!-- Payment 1: KBZPay -->
+                <div class="card">
+                    <div class="card-icon">💳</div>
+                    <h3>KBZPay</h3>
+                    <p>အကောင့်အမည် - <strong>[အကောင့်အမည် ထည့်ရန်]</strong></p>
+                    <p style="margin-bottom: 14px;">ဖုန်းနံပါတ် - <strong id="kpay-num">09XXXXXXXXX</strong></p>
+                    <button onclick="copyText('kpay-num')" class="btn-secondary" style="cursor:pointer;">နံပါတ် Copy ကူးရန်</button>
+                </div>
+
+                <!-- Payment 2: WavePay -->
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>WavePay</h3>
+                    <p>အကောင့်အမည် - <strong>[အကောင့်အမည် ထည့်ရန်]</strong></p>
+                    <p style="margin-bottom: 14px;">ဖုန်းနံပါတ် - <strong id="wave-num">09XXXXXXXXX</strong></p>
+                    <button onclick="copyText('wave-num')" class="btn-secondary" style="cursor:pointer;">နံပါတ် Copy ကူးရန်</button>
+                </div>
+
+                <!-- Payment 3: Bank Transfer -->
+                <div class="card">
+                    <div class="card-icon">🏦</div>
+                    <h3>Bank Account</h3>
+                    <p>ဘဏ်အမည် - <strong>[ဘဏ်အမည် ထည့်ရန်]</strong></p>
+                    <p>အကောင့်အမည် - <strong>[အကောင့်အမည် ထည့်ရန်]</strong></p>
+                    <p style="margin-bottom: 14px;">အကောင့်နံပါတ် - <strong id="bank-num">0000-0000-0000</strong></p>
+                    <button onclick="copyText('bank-num')" class="btn-secondary" style="cursor:pointer;">နံပါတ် Copy ကူးရန်</button>
+                </div>
+            </div>
+
+            <!-- QR Code ထည့်လိုလျှင် အသုံးပြုရန် -->
+            <div class="card" style="margin-top: 28px; text-align: center;">
+                <h3>QR Code ဖြင့် လှူဒါန်းရန်</h3>
+                <p style="margin-bottom: 16px;">QR ပုံကို <code>images/qr-code.jpg</code> အဖြစ် ထည့်ပြီး အောက်က <code>&lt;img&gt;</code> line ကို ပြင်သုံးနိုင်ပါသည်။</p>
+                <!-- <img src="images/qr-code.jpg" alt="Donation QR Code" style="max-width: 220px; border-radius: 10px;"> -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 [အဖွဲ့အမည် ထည့်ရန်] - တရားဝင် မှတ်တမ်း Website ဖြစ်ပါသည်။</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copy ကူးပြီးပါပြီ - " + text);
+            });
+        }
+    </script>
+
+</body>
+</html>

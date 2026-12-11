@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>လုပ်ဆောင်ခဲ့ဖူးသော Project များ - Official Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-dot"></span> [အဖွဲ့အမည် ထည့်ရန်]
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">မိတ်ဆက်</a></li>
+                    <li><a href="about.html">အဖွဲ့အကြောင်း</a></li>
+                    <li><a href="team.html">အဖွဲ့ဝင်များ</a></li>
+                    <li><a href="projects.html" class="active">လှုပ်ရှားမှုများ</a></li>
+                    <li><a href="contact.html">ဆက်သွယ်ရန်</a></li>
+                    <li><a href="donate.html" class="btn-donate">လှူဒါန်းရန်</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="highlights">
+        <div class="container">
+            <div class="section-title">
+                <h2>လုပ်ဆောင်ခဲ့ဖူးသော Project များ</h2>
+                <p>မှတ်တမ်းတင်ထားသော ပရဟိတ လှုပ်ရှားမှု မှတ်တမ်းများ</p>
+            </div>
+            <!-- data.js ထဲက Project များ ဒီနေရာမှာ အလိုအလျောက် ပေါ်လာပါမယ် -->
+            <div id="project-container" class="card-grid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 [အဖွဲ့အမည် ထည့်ရန်] - တရားဝင် မှတ်တမ်း Website ဖြစ်ပါသည်။</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script>
+        const projectsContainer = document.getElementById("projects-container");
+        projectsContainer.innerHTML = projectsList.map(proj => `
+            <div class="card">
+                ${proj.photo ? `<img src="${proj.photo}" alt="${proj.title}" style="width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:14px;">` : `<div class="card-icon">📌</div>`}
+                <h3>${proj.title}</h3>
+                <p style="color:#0284C7; font-size:0.9rem; font-weight:600; margin-bottom:8px;">${proj.date} · ${proj.location}</p>
+                <p>${proj.summary}</p>
+            </div>
+        `).join("");
+    </script>
+
+</body>
+</html>
