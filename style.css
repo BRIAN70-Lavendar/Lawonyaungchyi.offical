@@ -1,0 +1,308 @@
+/* အရောင်နှင့် အခြေခံ သတ်မှတ်ချက်များ (Theme Variables) */
+:root {
+    --primary-blue: #0EA5E9;      /* ကြည်လင်သော Sky Blue */
+    --dark-blue: #0284C7;         /* Hover လုပ်လျှင် ပြောင်းမည့် အပြာရင့် */
+    --soft-blue-bg: #F0F9FF;      /* နောက်ခံ အပြာနုရောင်ဖျော့ဖျော့ */
+    --pure-white: #FFFFFF;        /* သန့်ရှင်းသော အဖြူရောင် */
+    --text-dark: #0F172A;         /* စာသား အနက်ရင့် */
+    --text-muted: #475569;        /* စာသား အညို/မီးခိုးရောင် */
+    --border-light: #E2E8F0;      /* ဘောင်မျဉ်း ပါးပါး */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    background-color: var(--pure-white);
+    color: var(--text-dark);
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation Bar ဒီဇိုင်း */
+.navbar {
+    background-color: var(--pure-white);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 15px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-img {
+  height: 36px;
+  width: auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo {
+display: inline-flex; 
+align-items: center; 
+gap: 10px; text-decoration: none; 
+}
+
+.logo-text { 
+font-size: 1.25rem; 
+font-weight: 700; 
+color: var(--primary-blue, #0284c7); }
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-blue);
+}
+
+.btn-donate {
+    background-color: var(--primary-blue);
+    color: var(--pure-white) !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn-donate:hover {
+    background-color: var(--dark-blue);
+}
+
+/* Hero Section ဒီဇိုင်း */
+.hero {
+    background: linear-gradient(180deg, var(--soft-blue-bg) 0%, var(--pure-white) 100%);
+    padding: 80px 0 60px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #E0F2FE;
+    color: var(--dark-blue);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--pure-white);
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-blue);
+}
+
+.btn-secondary {
+    background-color: var(--pure-white);
+    color: var(--dark-blue);
+    border: 1px solid var(--primary-blue);
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--soft-blue-bg);
+}
+
+/* Highlights Section ဒီဇိုင်း */
+.highlights {
+    padding: 60px 0 80px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 1.75rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: var(--text-muted);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background-color: var(--pure-white);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 28px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.1);
+    border-color: #BAE6FD;
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Footer ဒီဇိုင်း */
+footer {
+    background-color: var(--soft-blue-bg);
+    border-top: 1px solid var(--border-light);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+@media (max-width: 768px) {
+  body {
+    background-color: #d9f1ff; /* ကိုယ့် sky-blue အရောင်နဲ့ ညှိပါ */
+    overflow-x: hidden;
+  }
+
+  /* အဖြူရောင် အပြားကြီး ခံထားတာကို ဖယ်ပြီး transparent လုပ်ခြင်း */
+  header,
+  nav,
+  .navbar,
+  .header,
+  .top-bar,
+  .nav-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 14px 10px !important;
+    height: auto !important;
+  }
+
+  /* ၁။ Logo */
+  header img,
+  nav img,
+  .logo img,
+  .brand-logo img {
+    display: block !important;
+    width: 64px !important;
+    height: 64px !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+  }
+
+  /* ၂။ စာသား (အဖွဲ့နာမည်) */
+  header h1,
+  header .site-title,
+  header .brand-name,
+  .brand-text,
+  .site-name {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  /* ၃။ အောက်မှာ icon / link တွေ */
+  header ul,
+  header .nav-menu,
+  header .nav-links,
+  nav ul,
+  .menu-items {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin: 4px 0 0 0 !important;
+  }
+}
