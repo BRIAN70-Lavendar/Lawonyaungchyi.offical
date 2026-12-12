@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anniversary - လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .anniversary-section {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      text-align: center;
+    }
+
+    .anniversary-heading {
+      color: #0f3d5e;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .anniversary-subtitle {
+      color: #2c5d7c;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .anniversary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .anniversary-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .anniversary-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .anniversary-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background-color: #e6f4fc;
+    }
+
+    .anniversary-info {
+      padding: 16px;
+      text-align: left;
+    }
+
+    .anniversary-badge {
+      display: inline-block;
+      background-color: #0ea5e9;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .anniversary-title {
+      font-size: 17px;
+      color: #0f3d5e;
+      margin: 4px 0 6px;
+    }
+
+    .anniversary-note {
+      font-size: 14px;
+      color: #475569;
+      margin: 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့ Logo">
+    </div>
+    <h1 class="site-title">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Member List</a></li>
+        <li><a href="anniversary.html" class="active">Anniversary</a></li>
+        <li><a href="projects.html">Activities</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="Contact.html">Contact us</a></li>
+        <li><a href="Donate.html">Payment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="anniversary-section">
+    <h2 class="anniversary-heading">နှစ်ပတ်လည် ဂုဏ်ပြုမှတ်တမ်းများ (1st – 12th Anniversary)</h2>
+    <p class="anniversary-subtitle">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့၏ နှစ်အလိုက် အမှတ်တရ ဂုဏ်ပြုမှတ်တမ်းဓာတ်ပုံများ</p>
+
+    <!-- data.js ထဲက ပုံစာရင်းတွေ ဒီနေရာမှာ အလိုအလျောက် ပေါ်လာပါမယ် -->
+    <div id="anniversary-container" class="anniversary-grid"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+
+  <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့ - Charity Organization.All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

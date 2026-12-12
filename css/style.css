@@ -238,3 +238,71 @@ footer {
     color: var(--text-muted);
     font-size: 0.9rem;
 }
+@media (max-width: 768px) {
+  body {
+    background-color: #d9f1ff; /* ကိုယ့် sky-blue အရောင်နဲ့ ညှိပါ */
+    overflow-x: hidden;
+  }
+
+  /* အဖြူရောင် အပြားကြီး ခံထားတာကို ဖယ်ပြီး transparent လုပ်ခြင်း */
+  header,
+  nav,
+  .navbar,
+  .header,
+  .top-bar,
+  .nav-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 14px 10px !important;
+    height: auto !important;
+  }
+
+  /* ၁။ Logo */
+  header img,
+  nav img,
+  .logo img,
+  .brand-logo img {
+    display: block !important;
+    width: 64px !important;
+    height: 64px !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+  }
+
+  /* ၂။ စာသား (အဖွဲ့နာမည်) */
+  header h1,
+  header .site-title,
+  header .brand-name,
+  .brand-text,
+  .site-name {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  /* ၃။ အောက်မှာ icon / link တွေ */
+  header ul,
+  header .nav-menu,
+  header .nav-links,
+  nav ul,
+  .menu-items {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin: 4px 0 0 0 !important;
+  }
+}
