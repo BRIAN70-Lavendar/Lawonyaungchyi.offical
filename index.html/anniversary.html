@@ -4,121 +4,227 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anniversary - လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <style>
     .anniversary-section {
-      max-width: 1100px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-      text-align: center;
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
     }
 
     .anniversary-heading {
+      text-align: center;
       color: #0f3d5e;
       font-size: 26px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .anniversary-subtitle {
+      text-align: center;
       color: #2c5d7c;
       font-size: 15px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+    }
+
+    .anniversary-form-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
+      border: 1px solid #bae6fd;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .anniversary-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .anniversary-form input,
+    .anniversary-form textarea {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .anniversary-form textarea {
+      grid-column: 1 / -1;
+      min-height: 70px;
+    }
+
+    .anniversary-btn {
+      grid-column: 1 / -1;
+      justify-self: end;
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .anniversary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
 
     .anniversary-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.96);
       border-radius: 14px;
-      overflow: hidden;
       box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
-      transition: transform 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .anniversary-card:hover {
-      transform: translateY(-4px);
+      overflow: hidden;
+      border: 1px solid #e0f2fe;
     }
 
     .anniversary-card img {
       width: 100%;
-      height: 240px;
+      height: 200px;
       object-fit: cover;
       display: block;
-      background-color: #e6f4fc;
+      background-color: #e0f2fe;
     }
 
-    .anniversary-info {
-      padding: 16px;
-      text-align: left;
+    .anniversary-body {
+      padding: 14px 16px;
     }
 
-    .anniversary-badge {
-      display: inline-block;
-      background-color: #0ea5e9;
-      color: #ffffff;
+    .anniversary-year {
       font-size: 13px;
       font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 8px;
+      color: #0284c7;
+      margin-bottom: 4px;
     }
 
     .anniversary-title {
       font-size: 17px;
       color: #0f3d5e;
-      margin: 4px 0 6px;
+      margin: 0 0 8px;
     }
 
-    .anniversary-note {
+    .anniversary-desc {
       font-size: 14px;
-      color: #475569;
-      margin: 0;
+      color: #334155;
       line-height: 1.5;
+      margin: 0;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">
-      <img src="images/logo.png" alt="လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့ Logo">
-    </div>
-    <h1 class="site-title">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</h1>
-    <nav>
-      <ul class="nav-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="team.html">Member List</a></li>
-        <li><a href="anniversary.html" class="active">Anniversary</a></li>
-        <li><a href="project.html">Activities</a></li>
-        <li><a href="news.html">News</a></li>
-        <li><a href="contact.html">Contact us</a></li>
-        <li><a href="donate.html">Payment</a></li>
-      </ul>
-    </nav>
-  </header>
+ <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+              <img src="../images/photo_2026-04-14_21-10-44.jpg" alt="လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့" class="logo-img">
+<span class="logo-text">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</span>
+</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="team.html">Member</a></li>
+                    <li><a href="anniversary.html">Anniversary</a></li>
+                    <li><a href="project.html">Activities</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="contact.html">Contact as</a></li>
+                    <li><a href="donate.html" class="btn-donate">Payment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
   <main class="anniversary-section">
-    <h2 class="anniversary-heading">နှစ်ပတ်လည် ဂုဏ်ပြုမှတ်တမ်းများ (1st – 12th Anniversary)</h2>
-    <p class="anniversary-subtitle">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့၏ နှစ်အလိုက် အမှတ်တရ ဂုဏ်ပြုမှတ်တမ်းဓာတ်ပုံများ</p>
+    <h2 class="anniversary-heading">နှစ်ပတ်လည် ဂုဏ်ပြုမှတ်တမ်းများ</h2>
+    <p class="anniversary-subtitle">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့၏ နှစ်အလိုက် အမှတ်တရ မှတ်တမ်းများ</p>
 
-    <!-- data.js ထဲက ပုံစာရင်းတွေ ဒီနေရာမှာ အလိုအလျောက် ပေါ်လာပါမယ် -->
+    <section class="anniversary-form-card">
+      <form id="anniversary-form" class="anniversary-form">
+        <input type="text" id="ann-year" placeholder="နှစ် (ဥပမာ - 13th Anniversary)" required>
+        <input type="text" id="ann-title" placeholder="ခေါင်းစဉ်" required>
+        <input type="text" id="ann-image" placeholder="ပုံလမ်းကြောင်း (ဥပမာ - ../images/photo_2026-04-14-_21-10-44.jpg)">
+        <textarea id="ann-desc" placeholder="မှတ်တမ်းအကြောင်းအရာ ရေးပါ..." required></textarea>
+        <button type="submit" class="anniversary-btn">မှတ်တမ်း ထည့်မည်</button>
+      </form>
+    </section>
+
     <div id="anniversary-container" class="anniversary-grid"></div>
   </main>
 
-  <script src="js/data.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-  <footer>
-        <div class="container footer-content">
-            <p>&copy; 2026 လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့ - Charity Organization.All rights reserved.</p>
-        </div>
-    </footer>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSDlesIkZRozaoGPZ6_weODvG-5q6VPs4",
+      authDomain: "lawonyaungchyi-website.firebaseapp.com",
+      projectId: "lawonyaungchyi-website",
+      storageBucket: "lawonyaungchyi-website.firebasestorage.app",
+      messagingSenderId: "716421939305",
+      appId: "1:716421939305:web:574c214f752dda876ba2f8",
+      measurementId: "G-75E1EM4JWM"
+    };
 
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const annCol = collection(db, "anniversaries");
+
+    const annContainer = document.getElementById("anniversary-container");
+    const annForm = document.getElementById("anniversary-form");
+
+    annForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const year = document.getElementById("ann-year").value.trim();
+      const title = document.getElementById("ann-title").value.trim();
+      const desc = document.getElementById("ann-desc").value.trim();
+      const image = document.getElementById("ann-image").value.trim() || "../images/photo_2026-04-14-_21-10-44.jpg";
+      if (!year || !title || !desc) return;
+
+      await addDoc(annCol, {
+        year,
+        title,
+        desc,
+        image,
+        createdAt: serverTimestamp()
+      });
+
+      annForm.reset();
+    });
+
+    onSnapshot(annCol, (snapshot) => {
+      const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      items.sort((a, b) => {
+        const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return tB - tA;
+      });
+
+      if (items.length === 0) {
+        annContainer.innerHTML = `<p style="text-align:center;color:#475569;grid-column:1/-1;">နှစ်ပတ်လည် မှတ်တမ်း မရှိသေးပါ။ အပေါ်က form မှ ထည့်သွင်းနိုင်ပါသည်။</p>`;
+        return;
+      }
+
+      annContainer.innerHTML = items.map(item => `
+        <article class="anniversary-card">
+          <img src="${item.image || "../images/photo_2026-04-14-_21-10-44.jpg"}" alt="${item.title || ""}" loading="lazy">
+          <div class="anniversary-body">
+            <div class="anniversary-year">${item.year || ""}</div>
+            <h3 class="anniversary-title">${item.title || ""}</h3>
+            <p class="anniversary-desc">${item.desc || ""}</p>
+          </div>
+        </article>
+      `).join("");
+    });
+  </script>
 </body>
 </html>

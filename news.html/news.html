@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News & Updates - လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .news-section {
+      max-width: 820px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .news-heading {
+      text-align: center;
+      color: #0f3d5e;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .news-subtitle {
+      text-align: center;
+      color: #2c5d7c;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .create-post-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
+      border: 1px solid #bae6fd;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .create-post-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: #0f3d5e;
+    }
+
+    .create-post-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .create-post-form input,
+    .create-post-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .create-post-form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .publish-btn {
+      align-self: flex-end;
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .news-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .post-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
+      overflow: hidden;
+      border: 1px solid #e0f2fe;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px 10px;
+    }
+
+    .post-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #e0f2fe;
+      border: 1px solid #bae6fd;
+    }
+
+    .post-author {
+      font-weight: bold;
+      color: #0f3d5e;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .post-date {
+      font-size: 12px;
+      color: #64748b;
+      margin: 2px 0 0;
+    }
+
+    .post-content {
+      padding: 4px 16px 14px;
+      color: #1e293b;
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .post-image {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+      background-color: #e6f4fc;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .like-btn {
+      background-color: #f0f9ff;
+      color: #0284c7;
+      border: 1px solid #bae6fd;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .like-btn.liked {
+      background-color: #0ea5e9;
+      color: #ffffff;
+      border-color: #0ea5e9;
+    }
+
+    .comment-count {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .comment-section {
+      padding: 12px 16px 16px;
+      background-color: #f8fafc;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .comment-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .comment-name {
+      font-weight: bold;
+      font-size: 13px;
+      color: #0f3d5e;
+      margin-bottom: 2px;
+    }
+
+    .comment-text {
+      font-size: 14px;
+      color: #334155;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .comment-form input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .comment-name-input {
+      width: 150px;
+    }
+
+    .comment-text-input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .comment-submit {
+      background-color: #0ea5e9;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .status-note {
+      text-align: center;
+      color: #475569;
+      font-size: 14px;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+
+ <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+              <img src="../images/photo_2026-04-14_21-10-44.jpg" alt="လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့" class="logo-img">
+<span class="logo-text">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့</span>
+</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="team.html">Member</a></li>
+                    <li><a href="anniversary.html">Anniversary</a></li>
+                    <li><a href="project.html">Activities</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="contact.html">Contact as</a></li>
+                    <li><a href="donate.html" class="btn-donate">Payment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+  <main class="news-section">
+    <h2 class="news-heading">အဖွဲ့၏ သတင်းနှင့် လှုပ်ရှားမှုမှတ်တမ်းများ</h2>
+    <p class="news-subtitle">Firebase Firestore ဖြင့် အချိန်နှင့်တပြေးညီ သိမ်းဆည်းထားသော သတင်းနှင့် မှတ်ချက်များ</p>
+
+    <section class="create-post-card">
+      <h3 class="create-post-title">သတင်းအသစ် တင်ရန်</h3>
+      <form id="create-post-form" class="create-post-form">
+        <input type="text" id="post-author" placeholder="တင်သူအမည် (ဥပမာ - လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့)">
+        <textarea id="post-text" placeholder="သတင်းအကြောင်းအရာ သို့မဟုတ် လှုပ်ရှားမှုမှတ်တမ်း ရေးပါ..." required></textarea>
+        <input type="text" id="post-image" placeholder="ဓာတ်ပုံလမ်းကြောင်း (ဥပမာ - ../images/photo_2026-04-14-_21-10-44.jpg သို့မဟုတ် ပုံ URL - မထည့်လည်း ရပါသည်)">
+        <button type="submit" class="publish-btn">Post တင်မည်</button>
+      </form>
+    </section>
+
+    <div id="news-container" class="news-feed">
+      <div class="status-note">Firebase Database မှ သတင်းများ ဖတ်နေပါသည်...</div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp,
+      arrayUnion
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSDlesIkZRozaoGPZ6_weODvG-5q6VPs4",
+  authDomain: "lawonyaungchyi-website.firebaseapp.com",
+  projectId: "lawonyaungchyi-website",
+  storageBucket: "lawonyaungchyi-website.firebasestorage.app",
+  messagingSenderId: "716421939305",
+  appId: "1:716421939305:web:574c214f752dda876ba2f8",
+  measurementId: "G-75E1EM4JWM"
+};
