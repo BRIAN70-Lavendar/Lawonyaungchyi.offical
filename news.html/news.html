@@ -510,5 +510,17 @@
       newsContainer.innerHTML = <div class="status-note">Database ချိတ်ဆက်မှု အမှားရှိပါသည်: ${error.message}</div>;
     });
   </script>
+  <script>
+  (function () {
+    const btn = document.getElementById("toggle-post-btn");
+    const card = document.getElementById("create-post-card");
+    if (btn && card) {
+      btn.addEventListener("click", function () {
+        const isOpen = card.classList.toggle("open");
+        btn.textContent = isOpen ? "ပိတ်မည် ✕" : "+ သတင်းအသစ် တင်ရန်";
+      });
+    }
+  })();
+</script>
 </body>
 </html>
