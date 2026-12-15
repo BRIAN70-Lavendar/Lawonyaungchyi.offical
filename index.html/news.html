@@ -7,37 +7,65 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     .news-section {
-      max-width: 820px;
+      max-width: 680px;
       margin: 24px auto;
-      padding: 0 16px 48px;
+      padding: 0 14px 50px;
+    }
+
+    .news-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #bae6fd;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.06);
     }
 
     .news-heading {
-      text-align: center;
       color: #0f3d5e;
-      font-size: 26px;
-      margin-bottom: 6px;
+      font-size: 21px;
+      margin: 0;
     }
 
     .news-subtitle {
-      text-align: center;
       color: #2c5d7c;
-      font-size: 15px;
-      margin-bottom: 24px;
+      font-size: 13px;
+      margin: 3px 0 0;
+    }
+
+    .toggle-post-btn {
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .create-post-card {
-      background: rgba(255, 255, 255, 0.96);
+      display: none;
+      background: #ffffff;
       border-radius: 14px;
       box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
       border: 1px solid #bae6fd;
-      padding: 18px;
-      margin-bottom: 24px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .create-post-card.open {
+      display: block;
     }
 
     .create-post-title {
-      margin: 0 0 12px;
-      font-size: 17px;
+      margin: 0 0 10px;
+      font-size: 16px;
       color: #0f3d5e;
     }
 
@@ -59,7 +87,7 @@
     }
 
     .create-post-form textarea {
-      min-height: 90px;
+      min-height: 85px;
       resize: vertical;
     }
 
@@ -68,7 +96,7 @@
       background-color: #0284c7;
       color: #ffffff;
       border: none;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 8px;
       font-size: 14px;
       font-weight: bold;
@@ -78,11 +106,11 @@
     .news-feed {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
     }
 
     .post-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       border-radius: 14px;
       box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
       overflow: hidden;
@@ -92,23 +120,24 @@
     .post-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px 10px;
+      gap: 11px;
+      padding: 13px 15px 8px;
     }
 
     .post-avatar {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: cover;
       background-color: #e0f2fe;
       border: 1px solid #bae6fd;
+      flex-shrink: 0;
     }
 
     .post-author {
       font-weight: bold;
       color: #0f3d5e;
-      font-size: 15px;
+      font-size: 14px;
       margin: 0;
     }
 
@@ -119,16 +148,16 @@
     }
 
     .post-content {
-      padding: 4px 16px 14px;
+      padding: 4px 15px 12px;
       color: #1e293b;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.6;
       white-space: pre-line;
     }
 
     .post-image {
       width: 100%;
-      max-height: 420px;
+      max-height: 380px;
       object-fit: cover;
       display: block;
       background-color: #e6f4fc;
@@ -138,7 +167,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-top: 1px solid #e2e8f0;
       border-bottom: 1px solid #e2e8f0;
     }
@@ -147,9 +176,9 @@
       background-color: #f0f9ff;
       color: #0284c7;
       border: 1px solid #bae6fd;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 20px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -161,38 +190,37 @@
     }
 
     .comment-count {
-      font-size: 13px;
+      font-size: 12px;
       color: #64748b;
     }
 
     .comment-section {
-      padding: 12px 16px 16px;
+      padding: 11px 15px 14px;
       background-color: #f8fafc;
     }
-
     .comment-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .comment-item {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 7px 11px;
     }
 
     .comment-name {
       font-weight: bold;
-      font-size: 13px;
+      font-size: 12px;
       color: #0f3d5e;
       margin-bottom: 2px;
     }
 
     .comment-text {
-      font-size: 14px;
+      font-size: 13px;
       color: #334155;
       margin: 0;
       line-height: 1.4;
@@ -205,28 +233,28 @@
     }
 
     .comment-form input {
-      padding: 8px 12px;
+      padding: 7px 11px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .comment-name-input {
-      width: 150px;
+      width: 130px;
     }
 
     .comment-text-input {
       flex: 1;
-      min-width: 180px;
+      min-width: 160px;
     }
 
     .comment-submit {
       background-color: #0ea5e9;
       color: #ffffff;
       border: none;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -235,7 +263,33 @@
       text-align: center;
       color: #475569;
       font-size: 14px;
-      padding: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .navbar,
+      .navbar .nav-container {
+        position: static !important;
+        height: auto !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+      }
+
+      .navbar .nav-links {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px 10px !important;
+        position: static !important;
+      }
+
+      .navbar .nav-links a {
+        font-size: 12px !important;
+        padding: 4px 8px !important;
+      }
     }
   </style>
 </head>
@@ -261,16 +315,22 @@
             </nav>
         </div>
     </header>
-  <main class="news-section">
-    <h2 class="news-heading">အဖွဲ့၏ သတင်းနှင့် လှုပ်ရှားမှုမှတ်တမ်းများ</h2>
-    <p class="news-subtitle">Firebase Firestore ဖြင့် အချိန်နှင့်တပြေးညီ သိမ်းဆည်းထားသော သတင်းနှင့် မှတ်ချက်များ</p>
 
-    <section class="create-post-card">
+  <main class="news-section">
+    <div class="news-top-bar">
+      <div>
+        <h2 class="news-heading">သတင်းနှင့် လှုပ်ရှားမှုမှတ်တမ်းများ</h2>
+        <p class="news-subtitle">လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့၏ နောက်ဆုံးရ သတင်းများ</p>
+      </div>
+      <button type="button" id="toggle-post-btn" class="toggle-post-btn">+ သတင်းအသစ် တင်ရန်</button>
+    </div>
+
+    <section id="create-post-card" class="create-post-card">
       <h3 class="create-post-title">သတင်းအသစ် တင်ရန်</h3>
       <form id="create-post-form" class="create-post-form">
         <input type="text" id="post-author" placeholder="တင်သူအမည် (ဥပမာ - လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့)">
         <textarea id="post-text" placeholder="သတင်းအကြောင်းအရာ သို့မဟုတ် လှုပ်ရှားမှုမှတ်တမ်း ရေးပါ..." required></textarea>
-        <input type="text" id="post-image" placeholder="ဓာတ်ပုံလမ်းကြောင်း (ဥပမာ - ../images/photo_2026-04-14-_21-10-44.jpg သို့မဟုတ် ပုံ URL - မထည့်လည်း ရပါသည်)">
+        <input type="text" id="post-image" placeholder="ဓာတ်ပုံလမ်းကြောင်း (ဥပမာ - ../images/photo_2026-04-14-_21-10-44.jpg - မထည့်လည်း ရပါသည်)">
         <button type="submit" class="publish-btn">Post တင်မည်</button>
       </form>
     </section>
@@ -279,7 +339,6 @@
       <div class="status-note">Firebase Database မှ သတင်းများ ဖတ်နေပါသည်...</div>
     </div>
   </main>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
@@ -294,11 +353,162 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const firebaseConfig = {
-     apiKey: "AIzaSyBSDlesIkZRozaoGPZ6_weODvG-5q6VPs4",
-  authDomain: "lawonyaungchyi-website.firebaseapp.com",
-  projectId: "lawonyaungchyi-website",
-  storageBucket: "lawonyaungchyi-website.firebasestorage.app",
-  messagingSenderId: "716421939305",
-  appId: "1:716421939305:web:574c214f752dda876ba2f8",
-  measurementId: "G-75E1EM4JWM"
-};
+      apiKey: "AIzaSyBSDlesIkZRozaoGPZ6_weODvG-5q6VPs4",
+      authDomain: "lawonyaungchyi-website.firebaseapp.com",
+      projectId: "lawonyaungchyi-website",
+      storageBucket: "lawonyaungchyi-website.firebasestorage.app",
+      messagingSenderId: "716421939305",
+      appId: "1:716421939305:web:574c214f752dda876ba2f8",
+      measurementId: "G-75E1EM4JWM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const postsCol = collection(db, "news_posts");
+
+    const newsContainer = document.getElementById("news-container");
+    const createPostForm = document.getElementById("create-post-form");
+    const createPostCard = document.getElementById("create-post-card");
+    const togglePostBtn = document.getElementById("toggle-post-btn");
+
+    togglePostBtn.addEventListener("click", () => {
+      const isOpen = createPostCard.classList.toggle("open");
+      togglePostBtn.textContent = isOpen ? "ပိတ်မည် ✕" : "+ သတင်းအသစ် တင်ရန်";
+    });
+
+    function getLocalLikedIds() {
+      return JSON.parse(localStorage.getItem("lyc_fb_liked_posts") || "[]");
+    }
+
+    function saveLocalLikedIds(ids) {
+      localStorage.setItem("lyc_fb_liked_posts", JSON.stringify(ids));
+    }
+
+    createPostForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const author = document.getElementById("post-author").value.trim() || "လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့";
+      const text = document.getElementById("post-text").value.trim();
+      const image = document.getElementById("post-image").value.trim();
+      if (!text) return;
+
+      await addDoc(postsCol, {
+        author,
+        text,
+        image,
+        likes: 0,
+        comments: [],
+        createdAt: serverTimestamp(),
+        dateLabel: new Date().toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        })
+      });
+
+      createPostForm.reset();
+      createPostCard.classList.remove("open");
+      togglePostBtn.textContent = "+ သတင်းအသစ် တင်ရန်";
+    });
+
+    window.handleLike = async function (postId, currentLikes) {
+      const likedIds = getLocalLikedIds();
+      const alreadyLiked = likedIds.includes(postId);
+      const nextLikes = alreadyLiked ? Math.max(0, (currentLikes  0) - 1) : (currentLikes  0) + 1;
+
+      await updateDoc(doc(db, "news_posts", postId), {
+        likes: nextLikes
+      });
+
+      if (alreadyLiked) {
+        saveLocalLikedIds(likedIds.filter(id => id !== postId));
+      } else {
+        likedIds.push(postId);
+        saveLocalLikedIds(likedIds);
+      }
+    };
+
+    window.handleComment = async function (event, postId) {
+      event.preventDefault();
+      const form = event.target;
+      const nameInput = form.querySelector(".comment-name-input");
+      const textInput = form.querySelector(".comment-text-input");
+
+      const name = nameInput.value.trim() || "အမည်မသိ အလှူရှင်";
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      await updateDoc(doc(db, "news_posts", postId), {
+        comments: arrayUnion({
+          name,
+          text,
+          createdAt: new Date().toISOString()
+        })
+      });
+
+      textInput.value = "";
+    };
+
+    onSnapshot(postsCol, (snapshot) => {
+      const posts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      posts.sort((a, b) => {
+        const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return tB - tA;
+      });
+
+      if (posts.length === 0) {
+        newsContainer.innerHTML = <div class="status-note">သတင်း post မရှိသေးပါ။ "+ သတင်းအသစ် တင်ရန်" ကို နှိပ်ပြီး သတင်းတင်ကြည့်ပါ။</div>;
+        return;
+      }
+      const likedIds = getLocalLikedIds();
+
+      newsContainer.innerHTML = posts.map(post => {
+        const isLiked = likedIds.includes(post.id);
+        const likesCount = post.likes || 0;
+        const comments = Array.isArray(post.comments) ? post.comments : [];
+
+        const imageHtml = post.image
+          ? <img src="${post.image}" alt="News Photo" class="post-image" loading="lazy">
+          : "";
+
+        const commentsHtml = comments.map(c => 
+          <div class="comment-item">
+            <div class="comment-name">${c.name || "အမည်မသိ အလှူရှင်"}</div>
+            <p class="comment-text">${c.text || ""}</p>
+          </div>
+        ).join("");
+
+        return 
+          <article class="post-card">
+            <div class="post-header">
+              <img src="../images/photo_2026-04-14-_21-10-44.jpg" alt="Logo" class="post-avatar">
+              <div>
+                <h3 class="post-author">${post.author || "လဝန်းရောင်ခြည်ပရဟိတလူငယ်အဖွဲ့"}</h3>
+                <p class="post-date">${post.dateLabel || ""}</p>
+              </div>
+            </div>
+            <div class="post-content">${post.text || ""}</div>
+            ${imageHtml}
+            <div class="post-actions">
+              <button type="button" class="like-btn ${isLiked ? "liked" : ""}" onclick="handleLike('${post.id}', ${likesCount})">
+                👍 ${isLiked ? "Liked" : "Like"} (${likesCount})
+              </button>
+              <span class="comment-count">💬 ${comments.length} Comments</span>
+            </div>
+            <div class="comment-section">
+              <div class="comment-list">${commentsHtml}</div>
+              <form class="comment-form" onsubmit="handleComment(event, '${post.id}')">
+                <input type="text" class="comment-name-input" placeholder="သင့်အမည်">
+                <input type="text" class="comment-text-input" placeholder="Comment ရေးရန်..." required>
+                <button type="submit" class="comment-submit">Post</button>
+              </form>
+            </div>
+          </article>
+        ;
+      }).join("");
+    }, (error) => {
+      newsContainer.innerHTML = <div class="status-note">Database ချိတ်ဆက်မှု အမှားရှိပါသည်: ${error.message}</div>;
+    });
+  </script>
+</body>
+</html>
